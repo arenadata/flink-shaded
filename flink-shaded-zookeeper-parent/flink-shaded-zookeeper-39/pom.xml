@@ -33,8 +33,6 @@ limitations under the License.
     <properties>
         <zookeeper.version>3.9.5.3-4.5.0-0</zookeeper.version>
         <curator.version>5.9.0.3-4.5.0-0</curator.version>
-        <!-- Curator 5.9 requires a newer guava than the 33.4.0-jre of this branch -->
-        <guava.version>33.7.2-jre</guava.version>
     </properties>
 
     <dependencies>
