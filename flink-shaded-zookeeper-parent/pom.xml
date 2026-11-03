@@ -37,6 +37,7 @@ under the License.
         <module>flink-shaded-zookeeper-36</module>
         <module>flink-shaded-zookeeper-37</module>
         <module>flink-shaded-zookeeper-38</module>
+        <module>flink-shaded-zookeeper-39</module>
     </modules>
 
     <properties>
@@ -76,6 +77,10 @@ under the License.
                                 <relocation>
                                     <pattern>org.apache.jute</pattern>
                                     <shadedPattern>${shading.zookeeper.prefix}.org.apache.jute</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>org.apache.commons.io</pattern>
+                                    <shadedPattern>${shading.zookeeper.prefix}.org.apache.commons.io</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>com.codahale.metrics</pattern>
