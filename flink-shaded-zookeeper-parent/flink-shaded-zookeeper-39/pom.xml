@@ -23,16 +23,16 @@ limitations under the License.
     <parent>
         <groupId>org.apache.flink</groupId>
         <artifactId>flink-shaded-zookeeper-parent</artifactId>
-        <version>20.0</version>
+        <version>20.0.1-4.5.0-0</version>
     </parent>
 
     <artifactId>flink-shaded-zookeeper-3${flink.ci.license.suffix}</artifactId>
     <name>flink-shaded-zookeeper-3.9</name>
-    <version>${zookeeper.version}-20.0</version>
+    <version>${zookeeper.version}-20.0.1-4.5.0-0</version>
 
     <properties>
-        <zookeeper.version>3.9.5.3-4.5.0-0</zookeeper.version>
-        <curator.version>5.9.0.3-4.5.0-0</curator.version>
+        <zookeeper.version>3.9.5.3-4.5.0-2</zookeeper.version>
+        <curator.version>5.9.0.3-4.5.0-2</curator.version>
     </properties>
 
     <dependencies>

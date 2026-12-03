@@ -15,7 +15,16 @@
 
 name: Java 8 Build
 
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - 'develop/**'
+      - 'release-*'
+      - 'release/**'
+    tags:
+      - '**'
 
 jobs:
   build:
