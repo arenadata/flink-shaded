@@ -28,8 +28,8 @@ under the License.
         <version>2.18.11-20.0.1-4.5.0-0</version>
     </parent>
 
-    <artifactId>flink-shaded-jackson-module-jsonSchema${flink.ci.license.suffix}</artifactId>
-    <name>flink-shaded-jackson-module-jsonSchema-2</name>
+    <artifactId>flink-shaded-jackson-module-jsonschema${flink.ci.license.suffix}</artifactId>
+    <name>flink-shaded-jackson-module-jsonschema-2</name>
 
     <dependencies>
         <dependency>
