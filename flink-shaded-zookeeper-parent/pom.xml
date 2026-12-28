@@ -25,7 +25,7 @@ under the License.
     <parent>
         <groupId>org.apache.flink</groupId>
         <artifactId>flink-shaded</artifactId>
-        <version>20.0.1-4.5.0-0</version>
+        <version>20.0.2-4.6.0-0-SNAPSHOT</version>
     </parent>
 
     <artifactId>flink-shaded-zookeeper-parent</artifactId>
@@ -33,12 +33,21 @@ under the License.
     <packaging>pom</packaging>
 
     <modules>
-        <module>flink-shaded-zookeeper-35</module>
-        <module>flink-shaded-zookeeper-36</module>
         <module>flink-shaded-zookeeper-37</module>
         <module>flink-shaded-zookeeper-38</module>
         <module>flink-shaded-zookeeper-39</module>
     </modules>
+
+    <!-- ZooKeeper 3.5 and 3.6 have no in-line fix for CVE-2023-44981. -->
+    <profiles>
+        <profile>
+            <id>legacy-zookeeper</id>
+            <modules>
+                <module>flink-shaded-zookeeper-35</module>
+                <module>flink-shaded-zookeeper-36</module>
+            </modules>
+        </profile>
+    </profiles>
 
     <properties>
         <shading.zookeeper.prefix>${shading.prefix}.zookeeper3</shading.zookeeper.prefix>
