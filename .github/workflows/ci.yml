@@ -26,6 +26,9 @@ on:
     tags:
       - '**'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,7 +38,9 @@ jobs:
       MVN_VALIDATION_DIR: "/tmp/flink-validation-deployment"
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Set JDK
         uses: actions/setup-java@v5
@@ -45,9 +50,12 @@ jobs:
           cache: 'maven'
 
       - name: Set Maven 3.8.6
-        uses: stCarolas/setup-maven@v4.2
-        with:
-          maven-version: 3.8.6
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLO --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.8.6/apache-maven-3.8.6-bin.zip
+          echo 'f92dbd90060c5fd422349f844ea904a0918c9c9392f3277543ce2bfb0aab941950bb4174d9b6e2ea84cd48d2940111b83ffcc2e3acf5a5b2004277105fd22be9  apache-maven-3.8.6-bin.zip' | sha512sum --check
+          unzip -q apache-maven-3.8.6-bin.zip
+          echo "$RUNNER_TEMP/apache-maven-3.8.6/bin" >> "$GITHUB_PATH"
 
       - name: Build
         run: |
@@ -60,6 +68,6 @@ jobs:
 
       - name: Check licensing
         run: |
-          mvn ${MVN_COMMON_OPTIONS} exec:java@check-license -N \
+          mvn ${{ env.MVN_COMMON_OPTIONS }} exec:java@check-license -N \
             -Dexec.args="${{ env.MVN_BUILD_OUTPUT_FILE }} $(pwd) ${{ env.MVN_VALIDATION_DIR }}" \
-            -Dlog4j.configurationFile=file://$(pwd)/tools/ci/log4j.properties
+            -Dlog4j.configurationFile="file://$PWD/tools/ci/log4j.properties"
